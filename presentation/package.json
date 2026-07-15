@@ -1,0 +1,13 @@
+{
+  "name": "aiman-interview-presentation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Marp interview presentation for the ABOD Technology Services interview",
+  "scripts": {
+    "pdf": "marp slides.md --html --no-stdin -o slides.pdf",
+    "pptx": "marp slides.md --html --no-stdin -o slides.pptx"
+  },
+  "devDependencies": {
+    "@marp-team/marp-cli": "^4.4.1"
+  }
+}

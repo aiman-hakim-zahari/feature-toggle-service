@@ -1,0 +1,151 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 78, 121, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.dialog {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 28px 32px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
+  box-shadow: 0 12px 32px rgba(31, 78, 121, 0.25);
+}
+
+h2 {
+  margin: 0 0 20px 0;
+  color: #1f4e79;
+  font-size: 20px;
+}
+
+.key {
+  color: #2e75b6;
+  font-family: 'Cascadia Code', 'Consolas', monospace;
+  font-size: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: #33383d;
+}
+
+.field span {
+  font-weight: 600;
+  color: #1f4e79;
+}
+
+input[type='text'] {
+  border: 1px solid #c7d3dd;
+  border-radius: 6px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus {
+  outline: none;
+  border-color: #2e75b6;
+  box-shadow: 0 0 0 3px rgba(46, 117, 182, 0.15);
+}
+
+.btn {
+  border: none;
+  border-radius: 6px;
+  padding: 9px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn.primary {
+  background: #2e75b6;
+  color: #ffffff;
+  width: 100%;
+}
+
+.btn.primary:hover {
+  background: #1f4e79;
+}
+
+.btn.primary:disabled {
+  background: #9ab8d1;
+  cursor: default;
+}
+
+.btn.ghost {
+  background: transparent;
+  color: #33383d;
+  border: 1px solid #c7d3dd;
+}
+
+.btn.ghost:hover {
+  background: #f3f8fd;
+}
+
+.result {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.result.on {
+  background: #eaf3ea;
+  color: #1e5c2f;
+}
+
+.result.off {
+  background: #f5f0ec;
+  color: #7a4a1f;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.result.on .dot {
+  background: #2f9e44;
+}
+
+.result.off .dot {
+  background: #d98324;
+}
+
+.reason {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+
+.error-banner {
+  margin-top: 16px;
+  padding: 10px 12px;
+  background: #fbeaea;
+  color: #c0392b;
+  border-radius: 6px;
+  font-size: 13px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 20px;
+}

@@ -1,0 +1,37 @@
+<div class="backdrop" (click)="onClose()">
+  <div class="dialog" (click)="$event.stopPropagation()">
+    <h2>Evaluate <span class="key">{{ flagKey }}</span></h2>
+
+    <label class="field">
+      <span>User ID</span>
+      <input
+        type="text"
+        [(ngModel)]="userId"
+        placeholder="e.g. carol"
+        (keyup.enter)="evaluate()"
+      />
+    </label>
+
+    <button class="btn primary" (click)="evaluate()" [disabled]="loading">
+      {{ loading ? 'Evaluating...' : 'Evaluate' }}
+    </button>
+
+    @if (result) {
+      <div class="result" [class.on]="result.enabled" [class.off]="!result.enabled">
+        <span class="dot"></span>
+        <div>
+          <strong>{{ result.enabled ? 'Enabled' : 'Disabled' }}</strong> for this user
+          <div class="reason">{{ result.reason }}</div>
+        </div>
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="error-banner">{{ errorMessage }}</div>
+    }
+
+    <div class="actions">
+      <button type="button" class="btn ghost" (click)="onClose()">Close</button>
+    </div>
+  </div>
+</div>

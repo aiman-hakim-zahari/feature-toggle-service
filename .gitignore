@@ -1,6 +1,11 @@
 # Maven
 target/
 
+# Node (presentation and ui tooling)
+node_modules/
+dist/
+.angular/
+
 # IDE
 .idea/
 *.iml

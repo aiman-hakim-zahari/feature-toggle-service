@@ -15,6 +15,7 @@ mappings are validated against that schema at startup.
 - Spring Boot Actuator (health endpoint)
 - JUnit 5, Mockito, MockMvc (`@WebMvcTest`)
 - Maven (wrapper included), Docker, Docker Compose
+- Angular 19 admin UI (`ui/`), standalone components, RxJS, reactive forms
 
 ## Quick start (Docker Compose)
 
@@ -59,6 +60,23 @@ docker compose up -d mysql
 
 The defaults in `application.yml` (`jdbc:mysql://localhost:3306/feature_flags`, user `feature`,
 password `feature`) match the Compose MySQL, so no extra configuration is needed.
+
+## Admin UI
+
+An Angular admin dashboard lives in [`ui/`](ui/). It lists flags, and supports create, edit,
+toggle, delete, and evaluate, all against the same REST API described below. It is a separate
+app from the Spring Boot service and talks to it over HTTP, so the backend must already be
+running (either via Docker Compose or `./mvnw spring-boot:run`) before you start it.
+
+```bash
+cd ui
+npm install
+npm start
+```
+
+This opens on `http://localhost:4200`. The dev server proxies `/api` and `/actuator` requests to
+`http://localhost:8080` (see `ui/proxy.conf.json`), so no CORS configuration is needed on the
+backend.
 
 ## Running the tests
 

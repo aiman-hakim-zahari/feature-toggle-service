@@ -1,0 +1,80 @@
+<div class="page">
+  <header>
+    <div>
+      <h1>Feature Flag Service</h1>
+      <p class="subtitle">Manage flags and evaluate rollouts by user</p>
+    </div>
+    <button class="btn primary" (click)="openCreate()">New flag</button>
+  </header>
+
+  @if (errorMessage()) {
+    <div class="error-banner">{{ errorMessage() }}</div>
+  }
+
+  @if (loading()) {
+    <p class="loading">Loading flags...</p>
+  } @else {
+    <table>
+      <thead>
+        <tr>
+          <th>Key</th>
+          <th>Name</th>
+          <th>Rollout</th>
+          <th>Status</th>
+          <th class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (flag of flags(); track flag.id) {
+          <tr>
+            <td class="key">{{ flag.flagKey }}</td>
+            <td>
+              {{ flag.name }}
+              @if (flag.description) {
+                <div class="description">{{ flag.description }}</div>
+              }
+            </td>
+            <td>{{ flag.rolloutPercentage }}%</td>
+            <td>
+              <span class="badge" [class.on]="flag.enabled" [class.off]="!flag.enabled">
+                {{ flag.enabled ? 'Enabled' : 'Disabled' }}
+              </span>
+            </td>
+            <td class="actions-col">
+              @if (pendingDeleteKey === flag.flagKey) {
+                <span class="confirm-delete">
+                  Delete this flag?
+                  <button class="btn link danger" (click)="confirmDelete(flag)">Confirm</button>
+                  <button class="btn link" (click)="cancelDelete()">Cancel</button>
+                </span>
+              } @else {
+                <button class="btn link" (click)="openEvaluate(flag)">Evaluate</button>
+                <button class="btn link" (click)="toggle(flag)">{{ flag.enabled ? 'Disable' : 'Enable' }}</button>
+                <button class="btn link" (click)="openEdit(flag)">Edit</button>
+                <button class="btn link danger" (click)="requestDelete(flag)">Delete</button>
+              }
+            </td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="5" class="empty">No feature flags yet. Create one to get started.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>
+
+@if (formOpen) {
+  <app-flag-form-dialog
+    [mode]="formMode"
+    [flag]="flagBeingEdited"
+    [errorMessage]="formErrorMessage"
+    (save)="onFormSave($event)"
+    (cancel)="closeForm()"
+  />
+}
+
+@if (evaluatingFlagKey) {
+  <app-evaluate-dialog [flagKey]="evaluatingFlagKey" (close)="closeEvaluate()" />
+}
