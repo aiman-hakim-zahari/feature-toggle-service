@@ -2,10 +2,11 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { FeatureFlagService } from '../../services/feature-flag.service';
 import { FlagEvaluationResponse } from '../../models/feature-flag.model';
+import { DialogShellComponent } from '../dialog-shell/dialog-shell.component';
 
 @Component({
   selector: 'app-evaluate-dialog',
-  imports: [FormsModule],
+  imports: [FormsModule, DialogShellComponent],
   templateUrl: './evaluate-dialog.component.html',
   styleUrl: './evaluate-dialog.component.css'
 })

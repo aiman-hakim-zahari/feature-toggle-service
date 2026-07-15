@@ -44,12 +44,16 @@
               @if (pendingDeleteKey === flag.flagKey) {
                 <span class="confirm-delete">
                   Delete this flag?
-                  <button class="btn link danger" (click)="confirmDelete(flag)">Confirm</button>
-                  <button class="btn link" (click)="cancelDelete()">Cancel</button>
+                  <button class="btn link danger" (click)="confirmDelete(flag)" [disabled]="deletingKey === flag.flagKey">
+                    {{ deletingKey === flag.flagKey ? 'Deleting...' : 'Confirm' }}
+                  </button>
+                  <button class="btn link" (click)="cancelDelete()" [disabled]="deletingKey === flag.flagKey">Cancel</button>
                 </span>
               } @else {
                 <button class="btn link" (click)="openEvaluate(flag)">Evaluate</button>
-                <button class="btn link" (click)="toggle(flag)">{{ flag.enabled ? 'Disable' : 'Enable' }}</button>
+                <button class="btn link" (click)="toggle(flag)" [disabled]="togglingKey === flag.flagKey">
+                  {{ togglingKey === flag.flagKey ? 'Working...' : (flag.enabled ? 'Disable' : 'Enable') }}
+                </button>
                 <button class="btn link" (click)="openEdit(flag)">Edit</button>
                 <button class="btn link danger" (click)="requestDelete(flag)">Delete</button>
               }
@@ -70,6 +74,7 @@
     [mode]="formMode"
     [flag]="flagBeingEdited"
     [errorMessage]="formErrorMessage"
+    [saving]="saving"
     (save)="onFormSave($event)"
     (cancel)="closeForm()"
   />

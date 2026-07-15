@@ -1,22 +1,3 @@
-.backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(31, 78, 121, 0.35);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-}
-
-.dialog {
-  background: #ffffff;
-  border-radius: 10px;
-  padding: 28px 32px;
-  width: 420px;
-  max-width: calc(100vw - 32px);
-  box-shadow: 0 12px 32px rgba(31, 78, 121, 0.25);
-}
-
 h2 {
   margin: 0 0 20px 0;
   color: #1f4e79;
@@ -74,11 +55,6 @@ textarea:focus {
 
 .error-banner {
   margin-top: 4px;
-  padding: 10px 12px;
-  background: #fbeaea;
-  color: #c0392b;
-  border-radius: 6px;
-  font-size: 13px;
 }
 
 .actions {
@@ -86,32 +62,4 @@ textarea:focus {
   justify-content: flex-end;
   gap: 10px;
   margin-top: 24px;
-}
-
-.btn {
-  border: none;
-  border-radius: 6px;
-  padding: 9px 18px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.btn.primary {
-  background: #2e75b6;
-  color: #ffffff;
-}
-
-.btn.primary:hover {
-  background: #1f4e79;
-}
-
-.btn.ghost {
-  background: transparent;
-  color: #33383d;
-  border: 1px solid #c7d3dd;
-}
-
-.btn.ghost:hover {
-  background: #f3f8fd;
 }

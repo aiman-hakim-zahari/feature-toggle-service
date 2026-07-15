@@ -1,0 +1,13 @@
+<div class="backdrop" (click)="onBackdropClick()">
+  <div
+    class="dialog"
+    #dialogEl
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="ariaLabel"
+    [style.width.px]="width"
+    (click)="$event.stopPropagation()"
+  >
+    <ng-content></ng-content>
+  </div>
+</div>

@@ -1,6 +1,7 @@
 import { Component, EventEmitter, inject, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CreateFeatureFlagRequest, FeatureFlag, UpdateFeatureFlagRequest } from '../../models/feature-flag.model';
+import { DialogShellComponent } from '../dialog-shell/dialog-shell.component';
 
 export type FlagFormSaveEvent =
   | { mode: 'create'; request: CreateFeatureFlagRequest }
@@ -8,7 +9,7 @@ export type FlagFormSaveEvent =
 
 @Component({
   selector: 'app-flag-form-dialog',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, DialogShellComponent],
   templateUrl: './flag-form-dialog.component.html',
   styleUrl: './flag-form-dialog.component.css'
 })
@@ -16,6 +17,7 @@ export class FlagFormDialogComponent implements OnChanges {
   @Input() mode: 'create' | 'edit' = 'create';
   @Input() flag: FeatureFlag | null = null;
   @Input() errorMessage: string | null = null;
+  @Input() saving = false;
   @Output() save = new EventEmitter<FlagFormSaveEvent>();
   @Output() cancel = new EventEmitter<void>();
 
@@ -28,6 +30,10 @@ export class FlagFormDialogComponent implements OnChanges {
     enabled: [false],
     rolloutPercentage: [100, [Validators.required, Validators.min(0), Validators.max(100)]]
   });
+
+  get title(): string {
+    return this.mode === 'create' ? 'New feature flag' : `Edit ${this.flag?.flagKey}`;
+  }
 
   ngOnChanges(changes: SimpleChanges): void {
     if (changes['flag'] || changes['mode']) {

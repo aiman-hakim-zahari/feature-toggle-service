@@ -1,6 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
+import { environment } from '../../environments/environment';
 import {
   CreateFeatureFlagRequest,
   FeatureFlag,
@@ -11,7 +12,7 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class FeatureFlagService {
-  private readonly baseUrl = '/api/flags';
+  private readonly baseUrl = `${environment.apiBaseUrl}/api/flags`;
 
   constructor(private readonly http: HttpClient) {}
 

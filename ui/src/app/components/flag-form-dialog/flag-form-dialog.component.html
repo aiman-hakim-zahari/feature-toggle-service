@@ -1,53 +1,53 @@
-<div class="backdrop" (click)="onCancel()">
-  <div class="dialog" (click)="$event.stopPropagation()">
-    <h2>{{ mode === 'create' ? 'New feature flag' : 'Edit ' + flag?.flagKey }}</h2>
+<app-dialog-shell [width]="420" [ariaLabel]="title" (close)="onCancel()">
+  <h2>{{ title }}</h2>
 
-    <form [formGroup]="form" (ngSubmit)="onSubmit()">
-      <label class="field">
-        <span>Flag key</span>
-        <input formControlName="flagKey" type="text" placeholder="checkout-redesign" />
-        @if (form.controls.flagKey.touched && form.controls.flagKey.invalid) {
-          <span class="error">Flag key is required, max 100 characters.</span>
-        }
-      </label>
-
-      <label class="field">
-        <span>Name</span>
-        <input formControlName="name" type="text" placeholder="Checkout Redesign" />
-        @if (form.controls.name.touched && form.controls.name.invalid) {
-          <span class="error">Name is required, max 150 characters.</span>
-        }
-      </label>
-
-      <label class="field">
-        <span>Description</span>
-        <textarea formControlName="description" rows="2" placeholder="Optional"></textarea>
-        @if (form.controls.description.touched && form.controls.description.invalid) {
-          <span class="error">Max 500 characters.</span>
-        }
-      </label>
-
-      <label class="field checkbox">
-        <input formControlName="enabled" type="checkbox" />
-        <span>Enabled</span>
-      </label>
-
-      <label class="field">
-        <span>Rollout percentage</span>
-        <input formControlName="rolloutPercentage" type="number" min="0" max="100" />
-        @if (form.controls.rolloutPercentage.touched && form.controls.rolloutPercentage.invalid) {
-          <span class="error">Must be between 0 and 100.</span>
-        }
-      </label>
-
-      @if (errorMessage) {
-        <div class="error-banner">{{ errorMessage }}</div>
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+    <label class="field">
+      <span>Flag key</span>
+      <input formControlName="flagKey" type="text" placeholder="checkout-redesign" />
+      @if (form.controls.flagKey.touched && form.controls.flagKey.invalid) {
+        <span class="error">Flag key is required, max 100 characters.</span>
       }
+    </label>
 
-      <div class="actions">
-        <button type="button" class="btn ghost" (click)="onCancel()">Cancel</button>
-        <button type="submit" class="btn primary">{{ mode === 'create' ? 'Create' : 'Save changes' }}</button>
-      </div>
-    </form>
-  </div>
-</div>
+    <label class="field">
+      <span>Name</span>
+      <input formControlName="name" type="text" placeholder="Checkout Redesign" />
+      @if (form.controls.name.touched && form.controls.name.invalid) {
+        <span class="error">Name is required, max 150 characters.</span>
+      }
+    </label>
+
+    <label class="field">
+      <span>Description</span>
+      <textarea formControlName="description" rows="2" placeholder="Optional"></textarea>
+      @if (form.controls.description.touched && form.controls.description.invalid) {
+        <span class="error">Max 500 characters.</span>
+      }
+    </label>
+
+    <label class="field checkbox">
+      <input formControlName="enabled" type="checkbox" />
+      <span>Enabled</span>
+    </label>
+
+    <label class="field">
+      <span>Rollout percentage</span>
+      <input formControlName="rolloutPercentage" type="number" min="0" max="100" />
+      @if (form.controls.rolloutPercentage.touched && form.controls.rolloutPercentage.invalid) {
+        <span class="error">Must be between 0 and 100.</span>
+      }
+    </label>
+
+    @if (errorMessage) {
+      <div class="error-banner">{{ errorMessage }}</div>
+    }
+
+    <div class="actions">
+      <button type="button" class="btn ghost" (click)="onCancel()">Cancel</button>
+      <button type="submit" class="btn primary" [disabled]="saving">
+        {{ saving ? 'Saving...' : (mode === 'create' ? 'Create' : 'Save changes') }}
+      </button>
+    </div>
+  </form>
+</app-dialog-shell>
